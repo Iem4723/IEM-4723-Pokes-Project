@@ -8,81 +8,110 @@
 - Bryce Haley
 
 ## Project Overview
-This project develops a relational database and
-analytics system for Oklahoma State University
-football using historical college football data.
 
-## Technologies Used
-- Python 3.9
-- Jupyter Notebook
-- MySQL 8.4
-- Docker and Docker Compose
-- Pandas
-- Matplotlib
-- CollegeFootballData API
+An interactive football analytics dashboard for
+Oklahoma State University using historical
+college football data.
 
-## Database Tables
-- teams
-- players
-- games
-- player_stats
+## System Architecture
 
-## Repository Contents
-- notebooks/: Original and final Jupyter notebooks
-- database/: MySQL database export
-- documentation/: Project documentation
-- requirements.txt: Python dependencies
-- docker-compose.yml: Application configuration
-- Dockerfile: Python and Jupyter environment
-- .env.example: Environment configuration template
+Browser -> Streamlit -> MySQL and Redis
 
-## Installation and Setup
+- Streamlit: Interactive dashboard
+- MySQL: Relational database
+- Redis: Query caching
+- Docker Compose: Container orchestration
+- Jupyter: Original data collection and analysis
+
+## Installation
 
 1. Install and start Docker Desktop.
-2. Clone this GitHub repository.
-3. Open Terminal in the project directory.
-4. Run: cp .env.example .env
-5. Edit .env and set your own MySQL root password.
-6. Run: docker compose up --build -d
-7. Run: docker compose logs jupyter
-8. Open http://localhost:8892/tree
-9. Enter the Jupyter token from the logs.
-10. Open notebooks/OSU_Football_Final.ipynb.
-11. Run the database connection cell.
+2. Clone this repository.
+3. Open a terminal in the repository folder.
+4. Copy .env.example to .env.
+5. Set MYSQL_ROOT_PASSWORD in .env.
+6. Run:
 
-The database is automatically initialized from
-the included SQL export on first startup.
+   docker compose up --build -d streamlit
 
-## Verified Database Records
-- Teams: 30
-- Players: 129
-- Games: 63
-- Player statistics: 138
-- Total records: 360
+7. Open http://localhost:8501
 
-## Verified Analytics
-- Points scored by opponent in 2022
-- Season performance summary
-- Wins by season
-- Season-specific game results
+No separate Python installation or API key
+is required to use the dashboard.
 
-Run the analysis cells individually after connecting
-to MySQL. Do not use Run All unless intentionally
-rebuilding or refreshing the data.
+## Port Conflicts
+
+If port 8501 is occupied, add the following
+line to your local .env file:
+
+STREAMLIT_PORT=8502
+
+Run Docker Compose again and open
+http://localhost:8502.
+
+MySQL and Redis communicate internally through
+Docker and do not require exposed host ports.
+
+## Database Initialization
+
+MySQL automatically imports database/database.sql
+when a new database volume is created.
+
+The repository also includes four CSV files:
+
+- data/teams.csv
+- data/players.csv
+- data/games.csv
+- data/player_stats.csv
+
+The SQL export is the automatic initialization
+source. CSV files provide accessible copies
+of the historical dataset.
+
+## Dashboard Features
+
+- Interactive season selection
+- Wins, losses and scoring metrics
+- Scoring by opponent
+- Player statistics and rankings
+- Historical performance trends
+- Database table explorer
+- CSV downloads
+- Redis query caching
+- Cache refresh controls
+
+Player statistics availability varies by season.
+
+## Original Jupyter Notebooks
+
+The original notebooks are preserved in notebooks/.
+
+To launch Jupyter:
+
+docker compose up --build -d jupyter
+docker compose logs jupyter
+
+Open http://localhost:8892 and use the token
+provided in the logs.
+
+API credentials are only required for refreshing
+data from CollegeFootballData.
 
 ## Data Source
+
 https://collegefootballdata.com/
 
-API credentials are required only for refreshing
-data from the external API. API imports have not
-been fully retested in the replicated environment.
+## Security and Portability
 
-## Security
-Personal passwords and API keys should not be
-committed to GitHub. The .env file is excluded.
+- No machine-specific absolute paths
+- Environment-based database credentials
+- Private .env file excluded from GitHub
+- Committed historical data
+- Automatic database initialization
 
 ## Shutdown
-Run: docker compose down
 
-This stops the services while preserving the
-database volume.
+docker compose down
+
+This stops the containers while preserving
+the database volume.
