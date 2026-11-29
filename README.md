@@ -115,3 +115,21 @@ docker compose down
 
 This stops the containers while preserving
 the database volume.
+
+## Expanded Data Coverage
+
+The dashboard includes Oklahoma State football game
+results and offensive player statistics for the
+2022–2026 seasons, as available from CollegeFootballData.
+
+Player statistics include:
+- Passing yards
+- Rushing yards
+- Receiving yards
+- Combined passing, rushing, and receiving touchdowns
+
+The repository contains CSV data files and a MySQL
+database seed. MySQL automatically loads the database
+seed when initialized with a new Docker volume.
+
+No API key is required to launch or use the dashboard.
