@@ -4,8 +4,6 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: osu_football
-    ports:
-      - "127.0.0.1:${MYSQL_PORT:-3306}:3306"
     volumes:
       - football-data:/var/lib/mysql
       - ./database/database.sql:/docker-entrypoint-initdb.d/database.sql:ro
