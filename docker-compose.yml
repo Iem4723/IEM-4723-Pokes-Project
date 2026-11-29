@@ -21,7 +21,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     ports:
-      - "127.0.0.1:${STREAMLIT_PORT:-8501}:8501"
+      - "127.0.0.1:${STREAMLIT_PORT:-8502}:8501"
     depends_on:
       mysql:
         condition: service_healthy

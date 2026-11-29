@@ -34,20 +34,20 @@ Browser -> Streamlit -> MySQL and Redis
 
    docker compose up --build -d streamlit
 
-7. Open http://localhost:8501
+7. Open http://localhost:8502
 
 No separate Python installation or API key
 is required to use the dashboard.
 
 ## Port Conflicts
 
-If port 8501 is occupied, add the following
+If port 8502 is occupied, add the following
 line to your local .env file:
 
-STREAMLIT_PORT=8502
+STREAMLIT_PORT=8503
 
 Run Docker Compose again and open
-http://localhost:8502.
+http://localhost:8503.
 
 MySQL and Redis communicate internally through
 Docker and do not require exposed host ports.
