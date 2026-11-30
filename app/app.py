@@ -196,9 +196,18 @@ with tab2:
         players[metric] = pd.to_numeric(players[metric])
         ranked = players.sort_values(metric, ascending=False)
 
+        top10 = ranked.head(10).copy()
+        top10["player_name"] = pd.Categorical(
+            top10["player_name"],
+            categories=top10["player_name"].tolist()[::-1],
+            ordered=True
+        )
         st.bar_chart(
-            ranked.head(10).set_index("player_name")[metric],
-            color="#FE5C00"
+            top10.set_index("player_name")[metric],
+            color="#FE5C00",
+            horizontal=True,
+            x_label=metric.replace("_", " ").title(),
+            y_label="Player"
         )
 
         st.dataframe(ranked, use_container_width=True)
