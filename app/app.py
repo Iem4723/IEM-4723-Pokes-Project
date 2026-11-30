@@ -144,7 +144,10 @@ with tab1:
             ["OSU Points", "Opponent Points"]
         ],
         color=["#FE5C00", "#777777"],
-        stack=False
+        stack=False,
+        horizontal=True,
+        x_label="Points",
+        y_label="Opponent"
     )
 
     st.subheader("Game Results")
