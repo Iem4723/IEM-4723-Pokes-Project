@@ -197,17 +197,32 @@ with tab2:
         ranked = players.sort_values(metric, ascending=False)
 
         top10 = ranked.head(10).copy()
-        top10["player_name"] = pd.Categorical(
-            top10["player_name"],
-            categories=top10["player_name"].tolist()[::-1],
-            ordered=True
-        )
-        st.bar_chart(
-            top10.set_index("player_name")[metric],
-            color="#FE5C00",
-            horizontal=True,
-            x_label=metric.replace("_", " ").title(),
-            y_label="Player"
+        metric_label = metric.replace("_", " ").title()
+
+        st.vega_lite_chart(
+            top10,
+            {
+                "mark": {"type": "bar", "color": "#FE5C00"},
+                "encoding": {
+                    "y": {
+                        "field": "player_name",
+                        "type": "nominal",
+                        "sort": "-x",
+                        "title": "Player"
+                    },
+                    "x": {
+                        "field": metric,
+                        "type": "quantitative",
+                        "title": metric_label
+                    },
+                    "tooltip": [
+                        {"field": "player_name", "type": "nominal", "title": "Player"},
+                        {"field": "position", "type": "nominal", "title": "Position"},
+                        {"field": metric, "type": "quantitative", "title": metric_label}
+                    ]
+                }
+            },
+            use_container_width=True
         )
 
         st.dataframe(ranked, use_container_width=True)
