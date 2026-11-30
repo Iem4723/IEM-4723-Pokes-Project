@@ -143,7 +143,8 @@ with tab1:
         selected.set_index("Opponent")[
             ["OSU Points", "Opponent Points"]
         ],
-        color=["#FE5C00", "#777777"]
+        color=["#FE5C00", "#777777"],
+        stack=False
     )
 
     st.subheader("Game Results")
